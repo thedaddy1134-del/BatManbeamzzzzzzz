@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BATMAN</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: #000;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: center;
+      overflow: hidden;
+      font-family: 'Impact', sans-serif;
+      color: #ff1a1a;
+    }
+
+    /* Spotlight Bat-Signal effect */
+    .spotlight {
+      position: absolute;
+      top: -50px;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle at center, rgba(255,255,255,0.2) 0%, rgba(255,0,0,0.05) 70%, transparent 100%);
+      border-radius: 50%;
+      filter: blur(80px);
+      animation: rotateLight 10s infinite linear;
+      z-index: 0;
+    }
+
+    @keyframes rotateLight {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* Title */
+    h1 {
+      margin: 40px 0;
+      font-size: 4rem;
+      color: #ff1a1a;
+      text-shadow: 0 0 20px #ff1a1a, 0 0 40px #ff4d4d, 0 0 80px #ff0000;
+      animation: glowPulse 2s infinite alternate;
+      z-index: 2;
+    }
+
+    @keyframes glowPulse {
+      0% { opacity: 1; text-shadow: 0 0 20px #ff1a1a, 0 0 60px #ff4d4d; }
+      50% { opacity: 0.8; text-shadow: 0 0 40px #ff0000, 0 0 100px #ff1a1a; }
+      100% { opacity: 1; text-shadow: 0 0 30px #ff4d4d, 0 0 120px #ff0000; }
+    }
+
+    /* Button container (vertical stack) */
+    .buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
+      margin-top: 30px;
+      z-index: 2;
+    }
+
+    /* Neon buttons */
+    .btn {
+      position: relative;
+      padding: 18px 60px;
+      font-size: 1.5rem;
+      color: #fff;
+      border: 2px solid #ff1a1a;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      text-decoration: none;
+      overflow: hidden;
+      transition: 0.3s;
+      background: transparent;
+      box-shadow: 0 0 15px #ff1a1a;
+      text-align: center;
+    }
+
+    .btn:hover {
+      background: #ff1a1a;
+      box-shadow: 0 0 40px #ff1a1a, 0 0 80px #ff0000;
+      transform: scale(1.08);
+    }
+
+    .btn::before {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: rgba(255,255,255,0.1);
+      transform: rotate(45deg);
+      animation: sweep 3s infinite linear;
+    }
+
+    @keyframes sweep {
+      from { transform: translateX(-100%) rotate(45deg); }
+      to { transform: translateX(100%) rotate(45deg); }
+    }
+
+    /* Bats */
+    .bat {
+      position: absolute;
+      width: 80px; /* bigger */
+      height: auto;
+      opacity: 0.9;
+      fill: #555; /* lighter gray so visible */
+      filter: drop-shadow(0 0 8px #ff1a1a); /* glowing red outline */
+      z-index: 1;
+      animation: fly linear infinite;
+    }
+
+    @keyframes fly {
+      0%   { transform: translateX(-15vw) translateY(0) scale(0.8); opacity: 0; }
+      10%  { opacity: 1; }
+      50%  { transform: translateX(50vw) translateY(-60px) scale(1); opacity: 1; }
+      100% { transform: translateX(120vw) translateY(-120px) scale(0.8); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="spotlight"></div> <!-- Bat-Signal effect -->
+
+  <h1>BATMAN</h1>
+
+  <div class="buttons">
+    <a href="https://app.beamers.si/__challenge?url=%2Fu%2FBatman" target="_blank" class="btn">SITE 1</a>
+    <a href="https://is.gd/dSiGgd" target="_blank" class="btn">SITE 2</a>
+    <a href="https://www.logged.tg/tools/refresher" target="_blank" class="btn">Cookie Refresher</a>
+  </div>
+
+  <script>
+    const batPath = "M2 16 C10 4 18 4 24 14 C30 4 38 4 46 14 C52 4 60 4 62 16 C54 13 50 28 32 28 C14 28 10 13 2 16 Z";
+    const svgns = "http://www.w3.org/2000/svg";
+
+    for (let i = 0; i < 20; i++) {
+      const svg = document.createElementNS(svgns,"svg");
+      svg.setAttribute("viewBox","0 0 64 32");
+      svg.classList.add("bat");
+
+      const path = document.createElementNS(svgns,"path");
+      path.setAttribute("d", batPath);
+      svg.appendChild(path);
+
+      svg.style.top = `${Math.random() * 80}vh`;
+      svg.style.left = `${-20 - Math.random() * 30}vw`;
+      svg.style.animationDuration = `${6 + Math.random() * 6}s`;
+      svg.style.animationDelay = `${Math.random() * 5}s`;
+      svg.style.transform = `scale(${0.7 + Math.random() * 0.6})`;
+
+      document.body.appendChild(svg);
+    }
+  </script>
+</body>
+</html>
